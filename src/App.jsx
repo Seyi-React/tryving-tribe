@@ -1,5 +1,10 @@
 import React, { useState, useEffect } from 'react';
 import { Camera, ChevronLeft, ChevronRight, Plus, Minus, Menu, X } from 'lucide-react';
+import Events from './components/Events';
+import Foundation from './components/Foundation';
+import Academy from './components/Academy';
+import Shop from './components/Shop';
+import About from './components/About';
 
 const App = () => {
   const [currentPage, setCurrentPage] = useState('home');
@@ -39,7 +44,7 @@ const App = () => {
         </div>
 
         <div className="hidden lg:flex items-center gap-6">
-          <button onClick={() => scrollToSection('about')} className="hover:text-purple-600 transition">About us</button>
+         <button onClick={() => setCurrentPage('about')} className="hover:text-purple-600 transition">About us</button>
           <button onClick={() => setCurrentPage('shop')} className="hover:text-purple-600 transition">Shop</button>
           <button onClick={() => setCurrentPage('events')} className="hover:text-purple-600 transition">Events</button>
           <button onClick={() => setCurrentPage('academy')} className="hover:text-purple-600 transition">Academy</button>
@@ -58,7 +63,7 @@ const App = () => {
       {mobileMenuOpen && (
         <div className="lg:hidden bg-white rounded-2xl shadow-xl mt-2 p-6 max-w-7xl mx-auto">
           <div className="flex flex-col gap-4">
-            <button onClick={() => scrollToSection('about')} className="text-left hover:text-purple-600 transition">About us</button>
+           <button onClick={() => setCurrentPage('about')} className="hover:text-purple-600 transition">About us</button>
             <button onClick={() => setCurrentPage('shop')} className="text-left hover:text-purple-600 transition">Shop</button>
             <button onClick={() => setCurrentPage('events')} className="text-left hover:text-purple-600 transition">Events</button>
             <button onClick={() => setCurrentPage('academy')} className="text-left hover:text-purple-600 transition">Academy</button>
@@ -509,63 +514,20 @@ const App = () => {
   // Other Pages
   const OtherPages = {
     shop: (
-      <div className="min-h-screen py-20">
-        <div className="max-w-7xl mx-auto px-4 md:px-8">
-          <h1 className="text-5xl font-bold mb-8">Shop</h1>
-          <p className="text-xl text-gray-600 mb-12">Explore our merchandise collection</p>
-          <div className="grid md:grid-cols-3 gap-8">
-            {[1, 2, 3, 4, 5, 6].map((i) => (
-              <div key={i} className="bg-gray-100 rounded-xl p-8 text-center">
-                <div className="w-full h-64 bg-gray-300 rounded-lg mb-4" />
-                <h3 className="text-xl font-bold">Product {i}</h3>
-                <p className="text-gray-600 mt-2">Coming soon</p>
-              </div>
-            ))}
-          </div>
-        </div>
-      </div>
+     <Shop />
     ),
     events: (
-      <div className="min-h-screen py-20">
-        <div className="max-w-7xl mx-auto px-4 md:px-8">
-          <h1 className="text-5xl font-bold mb-8">Events</h1>
-          <p className="text-xl text-gray-600 mb-12">Join our upcoming events and workshops</p>
-          <div className="grid md:grid-cols-2 gap-8">
-            {[1, 2, 3, 4].map((i) => (
-              <div key={i} className="bg-gradient-to-br from-purple-100 to-pink-100 rounded-xl p-8">
-                <h3 className="text-2xl font-bold mb-4">Upcoming Event {i}</h3>
-                <p className="text-gray-700 mb-4">Details coming soon...</p>
-                <button className="bg-black text-white px-6 py-2 rounded-full">Learn More</button>
-              </div>
-            ))}
-          </div>
-        </div>
-      </div>
+      <Events />
     ),
     academy: (
-      <div className="min-h-screen py-20">
-        <div className="max-w-7xl mx-auto px-4 md:px-8">
-          <h1 className="text-5xl font-bold mb-8">Academy</h1>
-          <p className="text-xl text-gray-600 mb-12">Learn and grow with our courses and workshops</p>
-          <div className="bg-gradient-to-br from-blue-50 to-purple-50 rounded-2xl p-12 text-center">
-            <h2 className="text-3xl font-bold mb-4">Coming Soon</h2>
-            <p className="text-gray-600">Our academy is launching soon with exciting courses!</p>
-          </div>
-        </div>
-      </div>
+      <Academy />
     ),
     foundation: (
-      <div className="min-h-screen py-20">
-        <div className="max-w-7xl mx-auto px-4 md:px-8">
-          <h1 className="text-5xl font-bold mb-8">Foundation</h1>
-          <p className="text-xl text-gray-600 mb-12">Making a positive impact in our community</p>
-          <div className="bg-gradient-to-br from-green-50 to-blue-50 rounded-2xl p-12 text-center">
-            <h2 className="text-3xl font-bold mb-4">Our Mission</h2>
-            <p className="text-gray-600">Empowering communities through education and support</p>
-          </div>
-        </div>
-      </div>
+     <Foundation/>
     ),
+     about: (
+    <About />
+  ),
   };
 
   return (
