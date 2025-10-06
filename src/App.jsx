@@ -448,7 +448,7 @@ const App = () => {
 
   // Footer
   const Footer = () => (
-    <footer className="bg-black text-white py-16">
+   <footer className="bg-black text-white py-16">
       <div className="max-w-7xl mx-auto px-4 md:px-8">
         <div className="grid md:grid-cols-3 gap-12 mb-12">
           <div className="space-y-6">
@@ -456,13 +456,13 @@ const App = () => {
             <p className="text-gray-400 text-sm">
               Stay connected with Tryving Trybe. Get the latest updates, inspiring stories, and opportunities delivered straight to your inbox. Be the first to know, never miss a moment.
             </p>
-            <div className="flex gap-2">
+            <div className="flex flex-col gap-3">
               <input
                 type="email"
                 placeholder="Enter your email"
-                className="flex-1 bg-white/10 border border-white/20 rounded-full px-6 py-3 focus:outline-none focus:border-white/40"
+                className="w-full bg-white/10 border border-white/20 rounded-full px-6 py-3 focus:outline-none focus:border-white/40"
               />
-              <button className="bg-white text-black px-8 py-3 rounded-full font-semibold hover:bg-gray-200 transition">
+              <button className="w-full sm:w-auto bg-white text-black px-8 py-3 rounded-full font-semibold hover:bg-gray-200 transition whitespace-nowrap">
                 Subscribe
               </button>
             </div>
